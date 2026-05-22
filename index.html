@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>TV Nova Juarez IPTV | Canais + Rádios</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0A0A0F;
+            font-family: 'Inter', sans-serif;
+            color: #EDEDED;
+            padding-bottom: 30px;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(16px);
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(245, 184, 0, 0.4);
+            flex-wrap: wrap;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #F5B800, #FFD966);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 22px;
+            color: #0A0A0F;
+        }
+
+        .logo-text {
+            font-weight: 800;
+            font-size: 1.3rem;
+            background: linear-gradient(135deg, #F5B800, #FFDA77);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .badge {
+            background: #F5B800;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            color: #000;
+        }
+
+        /* Player */
+        .player-section {
+            padding: 20px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .player-card {
+            background: #111114;
+            border-radius: 28px;
+            overflow: hidden;
+            border: 1px solid #2A2A2E;
+            box-shadow: 0 20px 35px -12px black;
+        }
+
+        .player-styled {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #000;
+            outline: none;
+        }
+
+        .channel-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 20px;
+            background: #0E0E12;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .channel-name {
+            font-weight: 700;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .live-badge {
+            background: #E53935;
+            font-size: 0.7rem;
+            padding: 3px 10px;
+            border-radius: 50px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .action-btn {
+            background: #1E1E24;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 40px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .action-btn:hover {
+            background: #F5B800;
+            color: #0A0A0F;
+        }
+
+        /* Tabs */
+        .tabs-container {
+            max-width: 1300px;
+            margin: 25px auto 0;
+            padding: 0 20px;
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            border-bottom: 2px solid #222;
+            padding-bottom: 10px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            padding: 10px 24px;
+            font-weight: 700;
+            color: #aaa;
+            cursor: pointer;
+            border-radius: 40px;
+            transition: 0.2s;
+        }
+
+        .tab-btn.active {
+            background: #F5B800;
+            color: #0A0A0F;
+        }
+
+        /* Grid de canais */
+        .channels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 14px;
+            margin-top: 25px;
+            max-height: 500px;
+            overflow-y: auto;
+            padding: 5px;
+        }
+
+        .channel-card {
+            background: #121216;
+            border-radius: 20px;
+            padding: 14px 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 1px solid #26262c;
+            text-align: center;
+        }
+
+        .channel-card:hover {
+            transform: translateY(-4px);
+            background: #1A1A20;
+            border-color: #F5B800;
+        }
+
+        .channel-icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+            color: #F5B800;
+        }
+
+        .channel-title {
+            font-weight: 600;
+            font-size: 0.85rem;
+            word-break: break-word;
+        }
+
+        /* Favoritos e histórico */
+        .extra-panels {
+            max-width: 1300px;
+            margin: 30px auto 0;
+            padding: 0 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .panel {
+            flex: 1;
+            background: #0F0F13;
+            border-radius: 24px;
+            padding: 18px;
+            border: 1px solid #24242a;
+        }
+
+        .panel h3 {
+            color: #F5B800;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .fav-items, .history-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .fav-tag, .history-tag {
+            background: #1E1E26;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+
+        .fav-tag:hover, .history-tag:hover {
+            background: #F5B800;
+            color: black;
+        }
+
+        footer {
+            text-align: center;
+            margin: 40px 20px 20px;
+            color: #666;
+            font-size: 0.8rem;
+        }
+
+        .float-wpp {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #25D366;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: white;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(37,211,102,0.4);
+            z-index: 999;
+        }
+
+        @media (max-width: 680px) {
+            .channels-grid {
+                grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            }
+            .channel-title {
+                font-size: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="logo-area">
+        <div class="logo-icon">📺</div>
+        <span class="logo-text">TV NOVA JUAREZ</span>
+        <span class="badge">IPTV + RÁDIOS</span>
+    </div>
+    <div><i class="fas fa-tv" style="color:#F5B800;"></i> <span style="font-weight:500;">AO VIVO</span></div>
+</header>
+
+<section class="player-section">
+    <div class="player-card">
+        <video id="mainPlayer" class="player-styled" controls autoplay muted></video>
+        <div class="channel-info">
+            <div class="channel-name">
+                <i class="fas fa-play-circle" style="color:#F5B800;"></i>
+                <span id="currentChannelLabel">TV Nova Juarez</span>
+                <span class="live-badge"><i class="fas fa-circle" style="font-size: 10px;"></i> LIVE</span>
+            </div>
+            <div class="action-buttons">
+                <button class="action-btn" id="favoriteBtn"><i class="far fa-heart"></i> Favoritar</button>
+                <button class="action-btn" id="detailsBtn"><i class="fas fa-info-circle"></i> Info</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="tabs-container">
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="tv">📺 CANAIS TV</button>
+        <button class="tab-btn" data-tab="radios">🎵 RÁDIOS</button>
+        <button class="tab-btn" data-tab="favoritos">⭐ FAVORITOS</button>
+    </div>
+    <div id="tvTab" class="channels-grid"></div>
+    <div id="radiosTab" class="channels-grid" style="display: none;"></div>
+    <div id="favoritosTab" class="channels-grid" style="display: none;"></div>
+</div>
+
+<div class="extra-panels">
+    <div class="panel">
+        <h3><i class="fas fa-history"></i> ÚLTIMOS ASSISTIDOS</h3>
+        <div id="historyContainer" class="history-items"></div>
+    </div>
+</div>
+
+<footer>
+    <p>TV Nova Juarez IPTV • Canais abertos, fechados, esportes, filmes, infantis + Rádios de todo o mundo</p>
+    <p><i class="fab fa-whatsapp"></i> (21) 97751-9001 | @tvnovajuarez_tnj</p>
+</footer>
+
+<a href="https://wa.me/5521977519001" target="_blank" class="float-wpp">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<script>
+    // ==================== LISTA DE CANAIS DE TV (extraída das mensagens) ====================
+    const tvChannels = [
+        { id: "tvnovajuarez", name: "TV NOVA JUAREZ", icon: "fas fa-tv", url: "https://stmv2.webtvninjas.com.br/tvnovajuarez/tvnovajuarez/playlist.m3u8", type: "tv" },
+        { id: "amazonsat", name: "Amazon Sat", icon: "fas fa-satellite-dish", url: "https://amazonsat.brasilstream.com.br/hls/amazonsat/index.m3u8", type: "tv" },
+        { id: "angelportuguese", name: "Angel Portuguese", icon: "fas fa-church", url: "https://janya-digimix.akamaized.net/vglive-sk-382409/portuese/ngrp:angelportuguese_all/playlist.m3u8", type: "tv" },
+        { id: "canal25", name: "Canal 25", icon: "fas fa-tv", url: "https://stream01.msolutionbrasil.com.br/hls/canal25/live.m3u8", type: "tv" },
+        { id: "canaleducacao", name: "Canal Educação", icon: "fas fa-graduation-cap", url: "https://canaleducacao-stream.ebc.com.br/index.m3u8", type: "tv" },
+        { id: "canalgov", name: "Canal Gov", icon: "fas fa-landmark", url: "https://canalgov-stream.ebc.com.br/index.m3u8", type: "tv" },
+        { id: "conectv", name: "Conectv", icon: "fas fa-tv", url: "https://stream01.msolutionbrasil.com.br/hls/conectv/live.m3u8", type: "tv" },
+        { id: "foratedio", name: "Fora do Eixo", icon: "fas fa-music", url: "https://stmv2.srvif.com/foratedio/foratedio/playlist.m3u8", type: "tv" },
+        { id: "loadingtv", name: "Loading TV", icon: "fas fa-spinner", url: "https://stmv1.srvif.com/loadingtv/loadingtv/playlist.m3u8", type: "tv" },
+        { id: "kpoptv", name: "K-POP TV", icon: "fas fa-music", url: "https://giatv.bozztv.com/giatv/giatv-kpoptvplay/kpoptvplay/playlist.m3u8", type: "tv" },
+        { id: "gospelf", name: "Gospel FM TV", icon: "fas fa-church", url: "https://stmv1.srvif.com/gospelf/gospelf/playlist.m3u8", type: "tv" },
+        { id: "gospelcartoon", name: "Gospel Cartoon", icon: "fas fa-child", url: "https://stmv1.srvif.com/gospelcartoon/gospelcartoon/playlist.m3u8", type: "tv" },
+        { id: "ichibantv", name: "Ichiban TV", icon: "fas fa-tv", url: "https://stream.ichibantv.com:3764/hybrid/play.m3u8", type: "tv" },
+        { id: "news24", name: "News24 Albania", icon: "fas fa-newspaper", url: "https://tv.balkanweb.com/news24/livestream/playlist.m3u8", type: "tv" },
+        { id: "tropojatv", name: "Tropoja TV", icon: "fas fa-tv", url: "https://live.prostream.al/al/smil:tropojatv.smil/playlist.m3u8", type: "tv" },
+        { id: "w24", name: "W24 Austria", icon: "fas fa-tv", url: "https://ms01.w24.at/W24/smil:liveevent.smil/playlist.m3u8", type: "tv" },
+        { id: "r9", name: "R9 Austria", icon: "fas fa-tv", url: "https://ms01.w24.at/R9/smil:liveeventR9.smil/playlist.m3u8", type: "tv" },
+        { id: "belarus1", name: "Belarus 1", icon: "fas fa-tv", url: "https://ngtrk.dc.beltelecom.by/ngtrk/smil:belarus1.smil/playlist.m3u8", type: "tv" },
+        { id: "belarus5", name: "Belarus 5", icon: "fas fa-tv", url: "https://ngtrk.dc.beltelecom.by/ngtrk/smil:belarus5.smil/playlist.m3u8", type: "tv" },
+        { id: "canal324", name: "Canal 324", icon: "fas fa-tv", url: "https://directes-tv-int.3catdirectes.cat/live-origin/canal324-hls/master.m3u8", type: "tv" },
+        { id: "4dmasnoticias", name: "4D Mas Noticias", icon: "fas fa-newspaper", url: "https://rds3.desdeparaguay.net/4dmasnoticiastv/4dmasnoticiastv/playlist.m3u8", type: "tv" },
+        { id: "alarabiya", name: "Al Arabiya", icon: "fas fa-globe", url: "https://live.alarabiya.net/alarabiapublish/aaprograms.smil/playlist.m3u8", type: "tv" },
+        { id: "bbcEarth", name: "BBC Earth", icon: "fas fa-globe", url: "https://amg00793-amg00793c6-xumo-us-2669.playouts.now.amagi.tv/BBCStudios-BBCEarthA-hls/playlist.m3u8", type: "tv" },
+        { id: "bloomberg", name: "Bloomberg", icon: "fas fa-chart-line", url: "https://bloomberg.com/media-manifest/streams/qt.m3u8", type: "tv" },
+        { id: "cgtn", name: "CGTN", icon: "fas fa-globe", url: "https://mn-nl.mncdn.com/dogusdyg_drone/cgtn/playlist.m3u8", type: "tv" },
+        { id: "historytv", name: "History TV", icon: "fas fa-history", url: "https://liveh34.vtvprime.vn/hls/HISTORY/index.m3u8", type: "tv" },
+        { id: "lovenature", name: "Love Nature", icon: "fas fa-leaf", url: "https://amg00090-blueantllc-lovenature-au-samsungau-wggcn.amagi.tv/playlist/amg00090-blueantllc-lovenature-au-samsungau/playlist.m3u8", type: "tv" },
+        { id: "dltv01", name: "DLTV 1", icon: "fas fa-graduation-cap", url: "https://cdn-live.dltv.ac.th/dltv01.m3u8", type: "tv" },
+        { id: "cctv10", name: "CCTV 10", icon: "fas fa-tv", url: "https://cdn4.skygo.mn/live/disk1/CCTV-10/HLSv3-FTA/CCTV-10.m3u8", type: "tv" },
+        { id: "foxdeportes", name: "Fox Deportes", icon: "fas fa-futbol", url: "https://cors-proxy.cooks.fyi/http://190.11.225.124:5000/live/fs1_hd/playlist.m3u8", type: "tv" },
+        { id: "equidia", name: "Equidia", icon: "fas fa-horse", url: "https://raw.githubusercontent.com/Paradise-91/ParaTV/main/streams/equidia/live2.m3u8", type: "tv" },
+        { id: "esport3", name: "Esport 3", icon: "fas fa-futbol", url: "https://directes-tv-int.3catdirectes.cat/live-content/esport3-hls/master.m3u8", type: "tv" },
+        { id: "nickelodeon", name: "Nickelodeon Brasil", icon: "fas fa-child", url: "https://vs20.live.opencaster.com/nickelodeonbrasil_68f1743d/index.m3u8", type: "tv" },
+        { id: "spacetoon", name: "Spacetoon", icon: "fas fa-rocket", url: "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-spacetoon/d8382fb9ab4b2307058f12c7ea90db54/index.m3u8", type: "tv" }
+    ];
+
+    // ==================== RÁDIOS (baseado nos links .m3u fornecidos) ====================
+    const radioGenres = [
+        "russian", "top_40", "pop", "rock", "60s", "70s", "80s", "90s", "acid_jazz", "african",
+        "alternative", "ambient", "americana", "anime", "arabic", "asian", "big_band", "bluegrass",
+        "blues", "breakbeat", "chillout", "christian", "classical", "club", "college", "comedy",
+        "country", "dance", "deutsch", "disco", "discofox", "downtempo", "drum_and_bass", "easy_listening",
+        "ebm", "electronic", "eurodance", "film", "folk", "france", "funk", "gay", "goa", "gospel",
+        "gothic", "greek", "hardcore", "hardrock", "hip_hop", "house", "india", "indie", "industrial",
+        "instrumental", "italian", "jazz", "jpop", "jungle", "latin", "lounge", "metal", "mixed",
+        "musical", "oldies", "opera", "polish", "polka", "portugal", "progressive", "punk", "quran",
+        "rap", "reggae", "retro", "rnb", "romanian", "salsa", "schlager", "ska", "smooth_jazz", "soul",
+        "soundtrack", "spain", "spiritual", "sport", "swing", "symphonic", "talk", "techno", "trance",
+        "turk", "urban", "usa", "various", "wave", "world"
+    ];
+
+    const radiosList = radioGenres.map(genre => ({
+        id: `radio_${genre}`,
+        name: genre.replace(/_/g, ' ').toUpperCase() + " RADIO",
+        icon: "fas fa-headphones",
+        url: `http://radio.pervii.com/top_radio_${genre}.m3u`,
+        type: "radio"
+    }));
+
+    // Junta todos os canais
+    const allChannels = [...tvChannels, ...radiosList];
+
+    // ==================== ESTADO ====================
+    let favorites = JSON.parse(localStorage.getItem("tnj_favorites")) || ["tvnovajuarez"];
+    let history = JSON.parse(localStorage.getItem("tnj_history")) || ["tvnovajuarez"];
+    let currentChannel = allChannels.find(c => c.id === "tvnovajuarez") || tvChannels[0];
+
+    // Elementos
+    const videoEl = document.getElementById("mainPlayer");
+    const currentLabel = document.getElementById("currentChannelLabel");
+    const tvTabDiv = document.getElementById("tvTab");
+    const radiosTabDiv = document.getElementById("radiosTab");
+    const favoritosTabDiv = document.getElementById("favoritosTab");
+    const historyContainer = document.getElementById("historyContainer");
+
+    // ==================== FUNÇÕES ====================
+    function loadStream(channel) {
+        if (!channel.url) {
+            console.warn("URL não disponível para", channel.name);
+            return;
+        }
+        
+        currentChannel = channel;
+        currentLabel.innerText = channel.name;
+        
+        if (channel.type === "radio") {
+            // Para rádios, usamos áudio
+            if (videoEl.hls) videoEl.hls.destroy();
+            videoEl.controls = true;
+            videoEl.src = channel.url;
+            videoEl.play().catch(e => console.log("áudio", e));
+        } else {
+            // Vídeo HLS
+            if (Hls.isSupported()) {
+                if (videoEl.hls) videoEl.hls.destroy();
+                const hls = new Hls({ maxBufferLength: 30, enableWorker: true });
+                hls.loadSource(channel.url);
+                hls.attachMedia(videoEl);
+                videoEl.hls = hls;
+                videoEl.play().catch(e => console.log("autoplay", e));
+            } else if (videoEl.canPlayType('application/vnd.apple.mpegurl')) {
+                videoEl.src = channel.url;
+                videoEl.play().catch(e => console.log(e));
+            }
+        }
+        
+        addToHistory(channel.id);
+    }
+
+    function addToHistory(channelId) {
+        history = history.filter(id => id !== channelId);
+        history.unshift(channelId);
+        if (history.length > 12) history.pop();
+        localStorage.setItem("tnj_history", JSON.stringify(history));
+        renderHistory();
+    }
+
+    function toggleFavorite(channelId) {
+        if (favorites.includes(channelId)) {
+            favorites = favorites.filter(id => id !== channelId);
+        } else {
+            favorites.push(channelId);
+        }
+        localStorage.setItem("tnj_favorites", JSON.stringify(favorites));
+        renderFavoritesGrid();
+        renderFavoritesPanel();
+    }
+
+    function getChannelById(id) {
+        return allChannels.find(c => c.id === id);
+    }
+
+    function renderTVGrid() {
+        tvTabDiv.innerHTML = "";
+        tvChannels.forEach(ch => {
+            const card = document.createElement("div");
+            card.className = "channel-card";
+            card.innerHTML = `<div class="channel-icon"><i class="${ch.icon}"></i></div>
+                              <div class="channel-title">${ch.name}</div>`;
+            card.onclick = () => loadStream(ch);
+            tvTabDiv.appendChild(card);
+        });
+    }
+
+    function renderRadiosGrid() {
+        radiosTabDiv.innerHTML = "";
+        radiosList.forEach(radio => {
+            const card = document.createElement("div");
+            card.className = "channel-card";
+            card.innerHTML = `<div class="channel-icon"><i class="${radio.icon}"></i></div>
+                              <div class="channel-title">${radio.name}</div>`;
+            card.onclick = () => loadStream(radio);
+            radiosTabDiv.appendChild(card);
+        });
+    }
+
+    function renderFavoritesGrid() {
+        favoritosTabDiv.innerHTML = "";
+        const favChannels = favorites.map(id => getChannelById(id)).filter(c => c);
+        if (favChannels.length === 0) {
+            favoritosTabDiv.innerHTML = "<div style='text-align:center;padding:40px;'>⭐ Nenhum favorito ainda</div>";
+            return;
+        }
+        favChannels.forEach(ch => {
+            const card = document.createElement("div");
+            card.className = "channel-card";
+            card.innerHTML = `<div class="channel-icon"><i class="${ch.icon}"></i></div>
+                              <div class="channel-title">${ch.name}</div>`;
+            card.onclick = () => loadStream(ch);
+            favoritosTabDiv.appendChild(card);
+        });
+    }
+
+    function renderFavoritesPanel() {
+        const favContainer = document.querySelector("#historyContainer")?.parentElement?.previousElementSibling?.querySelector(".fav-items");
+        // Não precisa, vamos usar um painel separado
+    }
+
+    function renderHistory() {
+        historyContainer.innerHTML = "";
+        const historyChannels = history.map(id => getChannelById(id)).filter(c => c);
+        historyChannels.forEach(ch => {
+            const tag = document.createElement("div");
+            tag.className = "history-tag";
+            tag.innerHTML = `<i class="fas fa-clock"></i> ${ch.name}`;
+            tag.onclick = () => loadStream(ch);
+            historyContainer.appendChild(tag);
+        });
+        if (historyChannels.length === 0) {
+            historyContainer.innerHTML = "<span style='opacity:0.6'>Nenhum histórico</span>";
+        }
+    }
+
+    // ==================== ABAS ====================
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    function switchTab(tabId) {
+        tvTabDiv.style.display = "none";
+        radiosTabDiv.style.display = "none";
+        favoritosTabDiv.style.display = "none";
+        if (tabId === "tv") tvTabDiv.style.display = "grid";
+        if (tabId === "radios") radiosTabDiv.style.display = "grid";
+        if (tabId === "favoritos") favoritosTabDiv.style.display = "grid";
+        tabBtns.forEach(btn => {
+            if (btn.dataset.tab === tabId) btn.classList.add("active");
+            else btn.classList.remove("active");
+        });
+    }
+
+    tabBtns.forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    // ==================== EVENTOS ====================
+    document.getElementById("favoriteBtn").addEventListener("click", () => {
+        toggleFavorite(currentChannel.id);
+        alert(`${currentChannel.name} ${favorites.includes(currentChannel.id) ? "adicionado aos" : "removido dos"} favoritos!`);
+        renderFavoritesGrid();
+    });
+
+    document.getElementById("detailsBtn").addEventListener("click", () => {
+        alert(`📺 ${currentChannel.name}\n✅ Qualidade HD\n🎯 Suporte 24h via WhatsApp: (21) 97751-9001`);
+    });
+
+    // ==================== INICIALIZAÇÃO ====================
+    function init() {
+        renderTVGrid();
+        renderRadiosGrid();
+        renderFavoritesGrid();
+        renderHistory();
+        const defaultChannel = getChannelById("tvnovajuarez");
+        if (defaultChannel) loadStream(defaultChannel);
+        switchTab("tv");
+    }
+
+    init();
+</script>
+</body>
+</html>
